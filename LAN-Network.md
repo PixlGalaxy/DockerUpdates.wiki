@@ -1,4 +1,4 @@
-﻿# LAN network (macvlan / ipvlan)
+# LAN network (macvlan / ipvlan)
 
 Gives containers their **own IP on your LAN**, like Unraid's `br0`: other devices reach them directly (for example Pi-hole on `192.168.1.53`), without port mappings.
 

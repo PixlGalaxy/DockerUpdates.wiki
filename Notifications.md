@@ -1,4 +1,4 @@
-﻿# Notifications
+# Notifications
 
 Configure them in **Settings > Notifications**. Every channel has a **Test** button, and secrets (webhook URLs, tokens) are never sent back to the browser.
 
@@ -17,28 +17,28 @@ Configure them in **Settings > Notifications**. Every channel has a **Test** but
 ## Discord
 
 1. In your Discord server: *Server Settings > Integrations > Webhooks > New Webhook*, choose the channel and **Copy Webhook URL**.
-2. Paste it in **Webhook URL** (`https://discord.com/api/webhooks/â€¦`).
+2. Paste it in **Webhook URL** (`https://discord.com/api/webhooks/…`).
 3. Optional **Mention**: `@here`, `<@USER_ID>` or `<@&ROLE_ID>` to ping someone.
 
 Messages are rich embeds with the container, the version change and the host.
 
 ## Telegram
 
-1. Create a bot with [@BotFather](https://t.me/BotFather) (`/newbot`) and copy the **bot token** (`123456789:AAâ€¦`).
+1. Create a bot with [@BotFather](https://t.me/BotFather) (`/newbot`) and copy the **bot token** (`123456789:AA…`).
 2. Send any message to your bot (or add it to a group / channel).
-3. Get the **chat ID**: open `https://api.telegram.org/bot<token>/getUpdates` and look for `"chat":{"id":â€¦}`. Groups start with `-100`; public channels can use `@channelname`.
+3. Get the **chat ID**: open `https://api.telegram.org/bot<token>/getUpdates` and look for `"chat":{"id":…}`. Groups start with `-100`; public channels can use `@channelname`.
 
 ## ntfy
 
 1. **Topic URL**: `https://ntfy.sh/<a-hard-to-guess-topic>` or your own server.
-2. **Access token** (optional) for protected topics (`tk_â€¦`).
+2. **Access token** (optional) for protected topics (`tk_…`).
 3. Subscribe to the same topic in the ntfy app.
 
 Failed updates are sent with high priority.
 
 ## Webhook
 
-A `POST` with a JSON body to any URL (Home Assistant, n8n, your own APIâ€¦):
+A `POST` with a JSON body to any URL (Home Assistant, n8n, your own API…):
 
 ```json
 {

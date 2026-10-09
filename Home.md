@@ -1,4 +1,4 @@
-﻿# DockerUpdates documentation
+# DockerUpdates documentation
 
 DockerUpdates is a self-hosted web dashboard to manage the Docker containers of your server and keep them updated: live status and resources, update checks, scheduled automatic updates, notifications, logs, a console, a container editor and more.
 

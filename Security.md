@@ -1,4 +1,4 @@
-﻿# Security
+# Security
 
 DockerUpdates controls the Docker daemon of the host. **Access to DockerUpdates is equivalent to root access on that server**: anyone who signs in can start a privileged container. Protect it accordingly.
 
@@ -22,7 +22,7 @@ The full security policy, the built-in protections and how to report a vulnerabi
 
 Shown in **Admin Panel > System**. It tells whether DockerUpdates' container was created with the Docker option `--security-opt no-new-privileges`.
 
-This option turns on a Linux kernel protection: no process inside the container can gain more privileges than it started with. Programs with the setuid / setgid bit (`su`, `sudo`, `passwd`â€¦) and file capabilities stop granting extra rights. If someone managed to run code inside the container, they could not use them to escalate. It does not change how DockerUpdates works.
+This option turns on a Linux kernel protection: no process inside the container can gain more privileges than it started with. Programs with the setuid / setgid bit (`su`, `sudo`, `passwd`…) and file capabilities stop granting extra rights. If someone managed to run code inside the container, they could not use them to escalate. It does not change how DockerUpdates works.
 
 It is defence in depth: DockerUpdates runs as root and has the Docker socket, which is already root-equivalent on the host, so it is not a strong barrier on its own. It is still recommended, which is why it shows in orange as *Not set (recommended)* when missing.
 

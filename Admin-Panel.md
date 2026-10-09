@@ -1,4 +1,4 @@
-﻿# Admin Panel
+# Admin Panel
 
 The **Admin Panel** (header) has four sections. The section is kept in the URL (`/admin?section=logs`), so a reload or a bookmark opens the same view.
 
@@ -15,7 +15,7 @@ DockerUpdates' own output, newest first: the last 5,000 lines kept in memory (cl
 - **Live** follows new lines; **Pause** freezes the view.
 - Filter by source (**APP** messages, **AUDIT** trail) and level (INFO, WARN, ERROR); **Download** saves the current view.
 
-The audit trail records sign-ins, lockouts, bans, blocked origins, settings changes and every state-changing action (`user="admin" POST /api/containers/â€¦/restart -> 200`). With a proxy, `via=` shows the address that really connected.
+The audit trail records sign-ins, lockouts, bans, blocked origins, settings changes and every state-changing action (`user="admin" POST /api/containers/…/restart -> 200`). With a proxy, `via=` shows the address that really connected.
 
 ## IP access
 

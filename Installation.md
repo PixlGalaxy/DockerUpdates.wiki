@@ -1,4 +1,4 @@
-﻿# Installation
+# Installation
 
 DockerUpdates runs as a container that talks to the Docker daemon of the host through its socket.
 
@@ -71,9 +71,9 @@ Add a container from the Docker tab with:
 | --- | --- |
 | Repository | `ghcr.io/pixlgalaxy/dockerupdates:latest` |
 | Network type | `bridge` |
-| Port | Container `3000` â†’ Host `3000` |
-| Path | `/var/run/docker.sock` â†’ `/var/run/docker.sock` |
-| Path | `/mnt/user/appdata/dockerupdates` â†’ `/app/backend/data` |
+| Port | Container `3000` → Host `3000` |
+| Path | `/var/run/docker.sock` → `/var/run/docker.sock` |
+| Path | `/mnt/user/appdata/dockerupdates` → `/app/backend/data` |
 | Variables | `ADMIN_USER`, `ADMIN_PASSWORD`, `SESSION_SECRET` (and any other from [Configuration](Configuration)) |
 | Extra Parameters | `--security-opt no-new-privileges` |
 

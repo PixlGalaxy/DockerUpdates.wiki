@@ -1,6 +1,6 @@
-﻿# Private registries
+# Private registries
 
-To check and pull updates of private images (GitHub Container Registry, private Docker Hub repositories, GitLab, a self-hosted registryâ€¦), DockerUpdates needs credentials. Containers whose registry rejects the pull show **Auth required** with a hint.
+To check and pull updates of private images (GitHub Container Registry, private Docker Hub repositories, GitLab, a self-hosted registry…), DockerUpdates needs credentials. Containers whose registry rejects the pull show **Auth required** with a hint.
 
 Use tokens with **read-only** access.
 

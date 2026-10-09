@@ -1,4 +1,4 @@
-﻿# Configuration
+# Configuration
 
 DockerUpdates is configured with environment variables, usually in a `.env` file (`--env-file .env` with `docker run`, `env_file: .env` with Compose). A commented example is in [`backend/.env.example`](https://github.com/PixlGalaxy/DockerUpdates/blob/main/backend/.env.example).
 
@@ -24,6 +24,7 @@ To check the value a running container got: `docker exec dockerupdates printenv 
 | [`TRUST_PROXY`](#trust_proxy) | | private networks | Settings > Server & access |
 | [`COOKIE_SECURE`](#cookie_secure) | | `false` | Settings > Server & access |
 | [`ALLOWED_ORIGINS`](#allowed_origins) | | | Settings > Server & access |
+| [`CONSOLE_WS_KEEPALIVE`](#console_ws_keepalive) | | `0` (off) | Settings > Server & access |
 | [`REGISTRY_AUTH`](#registry_auth) | | | Settings > Registry credentials |
 | [`PORT`](#port) | | `3000` | Read-only |
 | [`DOCKER_HOST` / `DOCKER_SOCKET`](#docker_host--docker_socket) | | platform socket | Read-only |
@@ -48,7 +49,7 @@ Once you change the username in **Settings > Account**, the one saved there is u
 
 ### `ADMIN_PASSWORD`
 
-**Required.** Password to sign in. The app refuses to start when it is shorter than 8 characters, a common value (`admin`, `password`, `change-me`â€¦) or the same as the username. Use 12+ characters, ideally 16+.
+**Required.** Password to sign in. The app refuses to start when it is shorter than 8 characters, a common value (`admin`, `password`, `change-me`…) or the same as the username. Use 12+ characters, ideally 16+.
 
 ```env
 ADMIN_PASSWORD=a-long-unique-password
@@ -164,7 +165,7 @@ See [Reverse proxy](Reverse-Proxy) for a complete setup.
 
 Default: private networks. Which proxies may tell DockerUpdates the visitor's real IP and protocol through the `X-Forwarded-For` / `X-Forwarded-Proto` headers.
 
-When you use a reverse proxy (Nginx Proxy Manager, Traefik, Caddyâ€¦), set it to the proxy's IP:
+When you use a reverse proxy (Nginx Proxy Manager, Traefik, Caddy…), set it to the proxy's IP:
 
 ```env
 TRUST_PROXY=192.168.1.10
@@ -196,6 +197,18 @@ ALLOWED_ORIGINS=https://docker.example.com
 ```
 
 Comma separated, scheme and host only (no path).
+
+### `CONSOLE_WS_KEEPALIVE`
+
+Default `0` (off). The container console uses a WebSocket, and reverse proxies close one that carries no traffic for a while: Nginx Proxy Manager (nginx) after **60 seconds**. A console left idle is then cut and you have to click *Reconnect*.
+
+With a value, DockerUpdates sends a ping every that many seconds (10 to 300) while a console is open. Pings count as traffic, so the proxy keeps the console open. Use a value below the proxy timeout:
+
+```env
+CONSOLE_WS_KEEPALIVE=25
+```
+
+Not needed without a reverse proxy. Applies to consoles opened after the change. Also in **Settings > Server & access** (*Console keep-alive*).
 
 ---
 

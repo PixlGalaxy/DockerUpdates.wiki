@@ -1,4 +1,4 @@
-﻿# Automatic updates
+# Automatic updates
 
 DockerUpdates separates **checking** for updates from **installing** them.
 
@@ -6,8 +6,8 @@ DockerUpdates separates **checking** for updates from **installing** them.
 
 For each container, DockerUpdates pulls its image tag (for example `nginx:latest`) and compares the image ID with the one the container runs. When they differ, the row shows **Update available** with the exact change:
 
-- the version label (`org.opencontainers.image.version`) when both images have it, e.g. `1.27.0 â†’ 1.27.1`
-- otherwise the commit (`org.opencontainers.image.revision`) or the short image ID, e.g. `4bbda4e â†’ 9f3c2d1`
+- the version label (`org.opencontainers.image.version`) when both images have it, e.g. `1.27.0 → 1.27.1`
+- otherwise the commit (`org.opencontainers.image.revision`) or the short image ID, e.g. `4bbda4e → 9f3c2d1`
 
 Other states: **Up to date**, **Auth required** (private registry, see [Private registries](Private-Registries)), **Local image** (built locally, nothing to check), **Check failed** (hover it for the reason) and **Not checked**.
 
@@ -22,7 +22,7 @@ Other states: **Up to date**, **Auth required** (private registry, see [Private 
 - **Update available** button on a row, or **Force update** in the right-click menu (recreates even without a new image).
 - **Update all** at the bottom: every container with an update.
 
-The live log shows the pull progress, the equivalent `docker run` command and the cleanup. The container is recreated with **exactly the same configuration** (ports, volumes, environment, networks, labels, restart policyâ€¦). If the new container fails to start, the previous one is restored.
+The live log shows the pull progress, the equivalent `docker run` command and the cleanup. You can close it while the update runs: a notice at the top follows it (orange while running, green when it finishes and then hides after 3 seconds, red if something failed). While it runs or after errors, tap it to open the log again. The container is recreated with **exactly the same configuration** (ports, volumes, environment, networks, labels, restart policy…). If the new container fails to start, the previous one is restored.
 
 DockerUpdates updates itself through a short-lived helper container, and the page reloads by itself.
 

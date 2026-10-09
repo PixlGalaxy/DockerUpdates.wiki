@@ -1,4 +1,4 @@
-﻿# Settings
+# Settings
 
 Everything on the **Settings** page is stored in the data volume (`/app/backend/data`) and survives updates. Most cards have their own **Save** button that appears when something changed; the top **Save / Discard** buttons cover General, Update checks, Notifications, Health and Image cleanup.
 
@@ -65,6 +65,7 @@ Values from `.env` are shown filled in and can be overridden here. What you save
 | Trust a reverse proxy | [`TRUST_PROXY`](Configuration#trust_proxy) | Switch plus the proxy IPs (comma separated, ranges allowed). The field is greyed out while the switch is off |
 | HTTPS-only session cookie | [`COOKIE_SECURE`](Configuration#cookie_secure) | Warns you when you turn it on while using plain HTTP |
 | Extra allowed origins | [`ALLOWED_ORIGINS`](Configuration#allowed_origins) | Normally empty |
+| Console keep-alive | [`CONSOLE_WS_KEEPALIVE`](Configuration#console_ws_keepalive) | Seconds between pings on an open console so the reverse proxy does not close it when idle. 0 = off; 25 for Nginx Proxy Manager |
 | Session secret | [`SESSION_SECRET`](Configuration#session_secret) | Shows *Configured* or *Not set*. **Change** generates a random secret (you can also type one, 32+ characters); it is only visible until you save. Saving signs out every other session |
 | PORT, Docker connection | [`PORT`](Configuration#port), [`DOCKER_HOST`](Configuration#docker_host--docker_socket) | Read-only: only in `.env` |
 
